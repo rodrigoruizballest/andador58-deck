@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Andador 58 · Deck</title>
+<meta name="description" content="Deck informativo de Andador 58, cafetería de especialidad y cocina healthy en Querétaro. Elaborado con información pública disponible en internet." />
+<style>
+  :root{
+    --bg:#12100e;
+    --bg2:#1c1813;
+    --card:#241e18;
+    --line:rgba(255,255,255,.10);
+    --cream:#f4ede2;
+    --muted:#b6a996;
+    --accent:#c98a3d;      /* café tostado */
+    --accent2:#7fae5a;     /* verde healthy */
+    --ink:#0f0d0b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+    background:radial-gradient(1200px 600px at 80% -10%, rgba(201,138,61,.14), transparent 60%),
+               radial-gradient(900px 500px at 0% 110%, rgba(127,174,90,.10), transparent 60%),
+               linear-gradient(160deg,var(--bg2),var(--bg));
+    color:var(--cream);
+    overflow:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  .deck{position:relative;height:100vh;width:100vw;overflow:hidden}
+  .slide{
+    position:absolute;inset:0;
+    display:flex;flex-direction:column;justify-content:center;
+    padding:clamp(28px,6vw,90px);
+    opacity:0;transform:translateY(24px) scale(.99);
+    transition:opacity .5s ease, transform .5s ease;
+    pointer-events:none;
+    max-width:1180px;margin:0 auto;
+  }
+  .slide.active{opacity:1;transform:none;pointer-events:auto}
+  .eyebrow{
+    display:inline-block;align-self:flex-start;
+    font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;
+    color:var(--ink);background:var(--accent);padding:6px 13px;border-radius:3px;margin-bottom:22px;
+  }
+  h1{font-size:clamp(38px,7vw,82px);line-height:1.02;font-weight:800;letter-spacing:-.02em}
+  h1 .g{color:var(--accent)}
+  h2{font-size:clamp(28px,4.6vw,52px);line-height:1.06;font-weight:800;letter-spacing:-.02em;margin-bottom:20px}
+  .lead{font-size:clamp(17px,2.2vw,23px);color:var(--muted);font-weight:300;max-width:60ch;margin-top:18px;line-height:1.6}
+  .sub{font-size:clamp(15px,1.7vw,18px);color:var(--muted);margin-top:8px}
+  .grid{display:grid;gap:18px;margin-top:34px}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:720px){.g2,.g3{grid-template-columns:1fr}}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:22px 22px;transition:.2s;
+  }
+  .card .ic{font-size:26px;margin-bottom:10px}
+  .card h3{font-size:19px;font-weight:700;margin-bottom:6px}
+  .card p{color:var(--muted);font-size:15px;font-weight:300;line-height:1.55}
+  ul.checks{list-style:none;margin-top:26px;display:grid;gap:14px;max-width:70ch}
+  ul.checks li{position:relative;padding-left:30px;font-size:clamp(16px,1.9vw,19px);color:#e7ddce;font-weight:300}
+  ul.checks li:before{content:"";position:absolute;left:0;top:9px;width:14px;height:14px;border-radius:4px;background:var(--accent2)}
+  ul.checks li b{font-weight:700;color:var(--cream)}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+  @media(max-width:720px){.stats{grid-template-columns:1fr}}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .stat .n{font-size:clamp(34px,5vw,52px);font-weight:800;color:var(--accent);line-height:1;letter-spacing:-.02em}
+  .stat .l{color:var(--muted);font-size:14px;margin-top:10px;font-weight:300}
+  .pill{display:inline-flex;gap:8px;align-items:center;background:rgba(127,174,90,.15);border:1px solid rgba(127,174,90,.4);color:var(--accent2);padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;align-self:flex-start;margin-bottom:20px}
+  .foot{position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:center;gap:22px;align-items:center;font-size:12.5px;color:var(--muted)}
+  .dots{display:flex;gap:8px}
+  .dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.22);cursor:pointer;transition:.2s}
+  .dot.on{background:var(--accent);transform:scale(1.25)}
+  .nav{position:absolute;bottom:16px;right:24px;display:flex;gap:8px;z-index:20}
+  .nav button{background:var(--card);border:1px solid var(--line);color:var(--cream);width:42px;height:42px;border-radius:10px;font-size:18px;cursor:pointer;transition:.2s}
+  .nav button:hover{border-color:var(--accent);color:var(--accent)}
+  .counter{position:absolute;top:22px;right:26px;font-size:13px;color:var(--muted);letter-spacing:.05em;z-index:20}
+  .brandmark{position:absolute;top:20px;left:26px;font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);z-index:20}
+  .brandmark b{color:var(--accent)}
+  .disc{font-size:13px;color:#8a7d6b;font-weight:300;max-width:64ch;margin-top:22px;line-height:1.6}
+  .src{font-size:13.5px;color:var(--muted);margin-top:10px;font-weight:300}
+  a{color:var(--accent2)}
+  .kbd{font-size:12px;color:#7a6f5e}
+  @media(max-width:720px){.nav{bottom:12px;right:14px}.foot{display:none}}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+  <div class="brandmark"><b>ANDADOR</b> 58</div>
+  <div class="counter"><span id="cur">1</span> / <span id="tot">8</span></div>
+
+  <!-- 1 COVER -->
+  <section class="slide active">
+    <div class="eyebrow">Ficha de negocio · Querétaro</div>
+    <h1>Andador <span class="g">58</span></h1>
+    <p class="lead">Cafetería de especialidad y cocina "healthy" con terraza y jardín. Un referente de brunch y café en Querétaro, con crecimiento por sucursales y una línea de catering para eventos.</p>
+    <p class="sub kbd" style="margin-top:34px">Usa las flechas ← → o desliza para navegar</p>
+  </section>
+
+  <!-- 2 CONCEPTO -->
+  <section class="slide">
+    <span class="pill">Concepto</span>
+    <h2>Café de especialidad + cocina healthy</h2>
+    <p class="lead">Un espacio casual, pet-friendly, con asientos al aire libre, terraza y jardín. Combina barra de café de especialidad con desayunos y brunch de línea saludable, y una fuerte oferta de postres.</p>
+    <div class="grid g3">
+      <div class="card"><div class="ic">☕</div><h3>Barra de especialidad</h3><p>Capuchinos, lattes de autor (Nutella), café bien valorado por los clientes.</p></div>
+      <div class="card"><div class="ic">🥑</div><h3>Línea healthy</h3><p>Desayunos, wraps y opciones veganas para el consumidor moderno.</p></div>
+      <div class="card"><div class="ic">🐾</div><h3>Ambiente</h3><p>Terraza, jardín y pet-friendly. Ideal para brunch y trabajo casual.</p></div>
+    </div>
+  </section>
+
+  <!-- 3 ESPECIALIDAD -->
+  <section class="slide">
+    <span class="pill">Lo que los hace famosos</span>
+    <h2>Chilaquiles &amp; postres</h2>
+    <ul class="checks">
+      <li><b>Chilaquiles</b> de salsa roja, verde y de <b>queso ranchero</b>; versión "asadores" con pollo, arrachera o la proteína que elijas.</li>
+      <li><b>Lunes de chilaquiles ilimitados:</b> pagas la primera orden y las siguientes corren por su cuenta.</li>
+      <li><b>Postres y repostería:</b> variedad amplia, incluida su "taza de galleta vegana comestible".</li>
+      <li><b>Café de especialidad</b> como sello de la casa.</li>
+    </ul>
+  </section>
+
+  <!-- 4 UBICACIONES -->
+  <section class="slide">
+    <span class="pill">Dónde están</span>
+    <h2>Ubicaciones y horarios</h2>
+    <div class="grid g3">
+      <div class="card"><div class="ic">📍</div><h3>Matriz · Álamos</h3><p>Circuito Álamos 58-C, Álamos 2da Secc, 76160 Santiago de Querétaro. (De ahí el nombre.)</p></div>
+      <div class="card"><div class="ic">🏢</div><h3>Sucursal · Zibatá</h3><p>Plaza Ñandú, Zibatá. Anunciada como nueva sucursal en sus redes.</p></div>
+      <div class="card"><div class="ic">🚚</div><h3>Juriquilla</h3><p>Zona de cobertura de servicio y catering; sucursal probable, sin confirmación dura pública.</p></div>
+    </div>
+    <p class="src"><b>Horarios:</b> Lunes a sábado 8:00–22:00 · Domingo 9:00–18:00</p>
+  </section>
+
+  <!-- 5 SERVICIOS -->
+  <section class="slide">
+    <span class="pill">Canales y servicios</span>
+    <h2>Consumo en sitio, a domicilio y catering</h2>
+    <div class="grid g2">
+      <div class="card"><div class="ic">🛵</div><h3>A domicilio</h3><p>Pedidos por <b>Uber Eats</b> y <b>Rappi</b>, además de consumo en terraza y jardín.</p></div>
+      <div class="card"><div class="ic">🍽️</div><h3>Catering para eventos</h3><p>Coffee breaks ejecutivos, canapés, snacks, mesas de postres y estaciones gourmet para eventos corporativos y sociales.</p></div>
+    </div>
+    <p class="src"><b>Cobertura de eventos:</b> Querétaro, El Marqués, Corregidora, Juriquilla, Centro Histórico y parques industriales.</p>
+  </section>
+
+  <!-- 6 REPUTACION -->
+  <section class="slide">
+    <span class="pill">Reputación</span>
+    <h2>Bien posicionado en la ciudad</h2>
+    <div class="stats">
+      <div class="stat"><div class="n">+900</div><div class="l">opiniones públicas que destacan café y servicio</div></div>
+      <div class="stat"><div class="n">3</div><div class="l">puntos de contacto: matriz, Zibatá y catering</div></div>
+      <div class="stat"><div class="n">$$</div><div class="l">precios razonables según reseñas</div></div>
+    </div>
+    <p class="lead">Fortalezas: calidad de café, variedad de postres y ambiente. Área de mejora mencionada en reseñas: tiempos de servicio en horas pico.</p>
+  </section>
+
+  <!-- 7 CONTACTO -->
+  <section class="slide">
+    <span class="pill">Contacto y redes</span>
+    <h2>Dónde encontrarlos</h2>
+    <div class="grid g3">
+      <div class="card"><div class="ic">📸</div><h3>Instagram</h3><p>@andador58</p></div>
+      <div class="card"><div class="ic">👍</div><h3>Facebook</h3><p>Andador 58</p></div>
+      <div class="card"><div class="ic">🌐</div><h3>Web catering</h3><p>andador58.com</p></div>
+    </div>
+    <p class="src">También listados en Uber Eats, Rappi, TripAdvisor, RestaurantGuru y Wanderlog.</p>
+  </section>
+
+  <!-- 8 FUENTES -->
+  <section class="slide">
+    <span class="pill">Nota</span>
+    <h2>Fuentes y alcance</h2>
+    <p class="lead">Este deck se elaboró con <b>información pública disponible en internet</b> (redes sociales del negocio, plataformas de reseñas y de entrega). Es un resumen de referencia, no un documento oficial de Andador 58.</p>
+    <p class="disc">Fuentes consultadas: Instagram y Facebook de Andador 58, andador58.com, Uber Eats, Rappi, TripAdvisor, Gastroranking, RestaurantGuru, Wanderlog, Todo Querétaro. Datos sujetos a cambios por el negocio. Los detalles de la sucursal de Juriquilla no pudieron confirmarse con fuente dura al momento de armar este material.</p>
+    <p class="src" style="margin-top:26px;color:#7a6f5e">Preparado por Karla · Agosto 2026</p>
+  </section>
+
+  <div class="nav">
+    <button id="prev" aria-label="Anterior">‹</button>
+    <button id="next" aria-label="Siguiente">›</button>
+  </div>
+  <div class="foot">
+    <div class="dots" id="dots"></div>
+  </div>
+</div>
+
+<script>
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var i = 0;
+  var dotsWrap = document.getElementById('dots');
+  document.getElementById('tot').textContent = slides.length;
+  slides.forEach(function(_, n){
+    var d = document.createElement('div');
+    d.className = 'dot' + (n===0?' on':'');
+    d.addEventListener('click', function(){ go(n); });
+    dotsWrap.appendChild(d);
+  });
+  var dots = Array.prototype.slice.call(document.querySelectorAll('.dot'));
+  function go(n){
+    n = Math.max(0, Math.min(slides.length-1, n));
+    slides[i].classList.remove('active');
+    dots[i].classList.remove('on');
+    i = n;
+    slides[i].classList.add('active');
+    dots[i].classList.add('on');
+    document.getElementById('cur').textContent = i+1;
+  }
+  document.getElementById('next').addEventListener('click', function(){ go(i+1); });
+  document.getElementById('prev').addEventListener('click', function(){ go(i-1); });
+  document.addEventListener('keydown', function(e){
+    if(e.key==='ArrowRight'||e.key===' ') go(i+1);
+    if(e.key==='ArrowLeft') go(i-1);
+  });
+  var sx=null;
+  document.addEventListener('touchstart', function(e){ sx=e.touches[0].clientX; }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    if(sx===null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    if(Math.abs(dx)>50){ go(i + (dx<0?1:-1)); }
+    sx=null;
+  }, {passive:true});
+</script>
+</body>
+</html>
